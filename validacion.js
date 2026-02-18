@@ -13,30 +13,46 @@ let mensaje = document.getElementById("mensaje")
 
 
 usuario.addEventListener("input", function(){
-    
     this.value = this.value.toLowerCase();
     if(/[^a-z]/.test(this.value)){
-        //text-danger 
         mensaje.textContent = "Esta tratando de ingresar un valor no valido" 
         usuario.style.border = "5px red solid"
 
-
     }else if(!this.value){ 
-        //text-danger 
         mensaje.textContent = "Campo requerido"
-        
         usuario.style.border = "5px yellow solid"
 
     }else{
-        //text-success
         mensaje.textContent = "bieen"
         usuario.style.border = "5px green solid"
-
     }
-    this.value = this.value.replace(/[^a-zA-Z]/g, "");
+    this.value = this.value.replace(/[^a-z]/g, "");  
 })  
 
-
+// ----------------------------- PASSWORD VERIFICATION ----------------------------------
 
 let password = document.getElementById("password")
-// cambiarle mensaje a la contraseña para validar
+let mensajepwd = document.getElementById("mensajepwd")
+
+password.addEventListener("input", function() {
+    // this.value = this.value.toLowerCase();
+    if(/[^a-zA-Z0-9_-]/.test(this.value)){
+        mensajepwd.textContent = "Esta tratando de ingresar un valor no valido" 
+        this.style.border = "5px red solid"
+
+
+    }else if(!this.value){ 
+        mensajepwd.textContent = "Campo requerido"
+        this.style.border = "5px yellow solid"
+
+    }else if(this.value.length > 9) {
+        mensajepwd.textContent = "bieen"
+        this.style.border = "5px green solid"
+    }else {
+        mensajepwd.textContent = "minimo 10 caracteres"
+        this.style.border = "5px orange solid"
+    }
+    this.value = this.value.replace(/[^a-zA-Z0-9-_]/g, "");
+})
+
+
